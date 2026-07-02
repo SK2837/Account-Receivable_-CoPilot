@@ -25,8 +25,15 @@ python src/aging.py
 
 # Override "today" for a reproducible demo run
 python src/aging.py --as-of 2026-07-02
+
+# Draft follow-up emails via Groq (needs GROQ_API_KEY in .env)
+python src/draft.py --limit 3     # test on a few rows, print only
+python src/draft.py --all         # draft every overdue invoice -> data/review_queue.csv
+
+# Launch the dashboard (aging table + review & approve panel)
+streamlit run app.py
 ```
 
 ## Status
 
-Day 1 (in progress): mock data, ingestion + aging/risk scoring — done. Groq-drafted follow-ups, Streamlit dashboard shell, and the review/approve gate are next.
+Day 1 done: mock data, ingestion + aging/risk scoring, Groq drafting prompt with tone-escalation tiers, and a Streamlit dashboard shell (aging table + review & approve panel, edit/approve/skip wired to `data/review_queue.csv`). Day 2 next: simulated send + tracker, metrics/charts panel, Phase 5 response parsing, replies tab, polish, video, writeup.
