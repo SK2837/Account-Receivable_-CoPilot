@@ -61,27 +61,28 @@ Core pipeline plus the recommended Phase 5 addition (Option B — response parsi
 
 ```mermaid
 flowchart TD
-    A["Mock invoice data (CSV)<br/>customer, amount, due date, contact, prior_contacts"] --> B["Ingestion & aging<br/>pandas: bucket by days overdue"]
+    A["Mock invoice data (CSV)<br/>customer, amount, due date, contact, prior_contacts"] --> B["Ingestion & aging<br/>src/aging.py — pandas, bucket by days overdue"]
     B --> C["Risk scoring<br/>priority = days_overdue x amount_due"]
 
-    subgraph UI["Streamlit dashboard"]
+    subgraph UI["Streamlit dashboard (app.py)"]
         T1["Aging table<br/>priority sorted, severity badges"]
         T2["Review & approve panel<br/>edit draft, approve / skip"]
-        T3["Metrics + charts<br/>total outstanding, DSO, top-5 at risk"]
-        T4["Replies tab<br/>classified intents"]
+        T3["KPI tiles + bucket chart<br/>total outstanding, DSO, top-5 at risk"]
+        T4["Replies + tracker table<br/>classified intents, full ledger, CSV export"]
     end
 
     C --> T1
-    T1 --> D["Groq API: draft follow-up<br/>tone tier by bucket + payer history"]
+    C --> T3
+    T1 --> D["Groq API: draft follow-up<br/>src/draft.py — tone tier by bucket + payer history"]
     D --> T2
     T2 -->|approved or edited| F["Simulated send<br/>logged, not live-wired"]
-    T2 -->|skip| G
-    F --> G["Tracker update<br/>CSV / Google Sheet"]
-    G --> T3
+    F --> G["Tracker update<br/>src/tracker.py — data/tracker.csv, system of record"]
+    T2 -.->|skip| S["Stays in review queue<br/>no tracker write"]
     G --> T4
 
-    I["Payer reply email"] --> J["Groq API: classify intent<br/>payment promised / dispute / extension / no response"]
+    I["Payer reply email<br/>data/mock_replies.csv"] --> J["Groq API: classify intent<br/>src/parse_replies.py — promised / dispute / extension / unclear"]
     J --> G
+    N["No reply on file<br/>rule, not an LLM guess"] --> G
 
     G -.feeds next cycle.-> B
 
@@ -89,7 +90,7 @@ flowchart TD
     T3 -.stretch / roadmap.-> L["Option C: aging forecast<br/>predict bucket crossings"]
 ```
 
-**Reading it:** invoices flow left-to-right through scoring and drafting, everything the person actually sees and touches lives inside the Streamlit dashboard box (the aging table, the review/approve panel, the metrics and charts, the replies tab), nothing goes out without a human approving or editing it in that panel, every send updates the tracker, and any payer reply is classified by Groq and folded back into that same tracker — so the ledger stays current whether the update came from an outbound email or an inbound reply. The two dotted boxes are the ideas that got cut for scope, kept visible so the video/writeup can point at them as "here's what's next."
+**Reading it:** invoices flow left-to-right through scoring and drafting, everything the person actually sees and touches lives inside the Streamlit dashboard box (the aging table, the review/approve panel, the KPI/chart panel, the replies + tracker view), nothing goes out without a human approving or editing it in that panel — skipping a draft leaves it in the queue and never touches the tracker, only an approved send does. Any payer reply is classified by Groq and folded back into that same tracker; an invoice that was sent but never got a reply is marked `no_response` by a plain rule, not a model guessing at an empty string. The ledger stays current whether the update came from an outbound email or an inbound reply. The two dotted boxes are the ideas that got cut for scope, kept visible so the video/writeup can point at them as "here's what's next."
 
 ## Tech stack
 

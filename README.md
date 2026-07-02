@@ -3,10 +3,28 @@
 A prototype for Amigo's Fast Track: automating a generic Accounts Receivable process. Built as a B2B collections copilot — health-system customers owing Amigo for contracted AI services, not insurance claims or patient balances (see [suggestion.md](suggestion.md) for why).
 
 Full docs:
+- [WRITEUP.md](WRITEUP.md) — the submission writeup, structured under Amigo's own DEFINE → TRAIN → DEPLOY → MONITOR pipeline
 - [suggestion.md](suggestion.md) — idea review, ranked alternatives, architecture diagram, tech stack
 - [plan.md](plan.md) — the weekend day-by-day build checklist this repo follows
-- [amigo_alignment.md](amigo_alignment.md) — how the build maps to Amigo's own DEFINE → TRAIN → DEPLOY → MONITOR methodology and core values
+- [amigo_alignment.md](amigo_alignment.md) — how the build maps to Amigo's own methodology and core values
 - [dashboard_mockup.html](dashboard_mockup.html) — visual target for the Streamlit UI
+
+## Project structure
+
+```
+data/
+  mock_invoices.csv     source data — 18 B2B invoices owed to Amigo
+  mock_replies.csv      Phase 5 test scenarios (payer reply emails)
+  review_queue.csv      generated — drafts pending approve/skip (gitignored)
+  tracker.csv           generated — system of record (gitignored)
+  aging_snapshot.csv    generated — last aging run (gitignored)
+src/
+  aging.py              ingestion + aging buckets + priority score
+  draft.py              Groq drafting, tone-escalation by bucket
+  tracker.py            CSV system of record, upsert by invoice_id
+  parse_replies.py      Phase 5 — Groq classifies payer replies
+app.py                  Streamlit dashboard (all panels)
+```
 
 ## Setup
 
@@ -39,4 +57,6 @@ streamlit run app.py
 
 ## Status
 
-Day 1 + Day 2 morning done: mock data, ingestion + aging/risk scoring, Groq drafting with tone-escalation tiers, a Streamlit dashboard (aging table, KPI/chart panel, review & approve panel wired to `data/review_queue.csv`, simulated send updating `data/tracker.csv`), and Phase 5 response parsing (mock payer replies classified by Groq — payment promised / dispute / extension requested / unclear / no response — shown in the replies panel and the full tracker table). End-to-end dry run passed. Next: Day 2 afternoon — polish, video, writeup under the DEFINE/TRAIN/DEPLOY/MONITOR structure.
+Day 1 + Day 2 fully built: mock data, ingestion + aging/risk scoring, Groq drafting with tone-escalation tiers, a Streamlit dashboard (aging table, KPI/chart panel, review & approve panel, simulated send updating `data/tracker.csv`), and Phase 5 response parsing (mock payer replies classified by Groq, shown in the replies panel and the full tracker table). End-to-end dry run passed, architecture diagram confirmed against the actual code, [WRITEUP.md](WRITEUP.md) drafted under the DEFINE/TRAIN/DEPLOY/MONITOR structure.
+
+Two things still need you, not more code: the manual-by-hand pass (flagged with a `[fill in: ...]` placeholder in `WRITEUP.md`'s TRAIN section — has to be your own firsthand experience) and recording the video.
