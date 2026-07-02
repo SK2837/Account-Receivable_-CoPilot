@@ -30,10 +30,13 @@ python src/aging.py --as-of 2026-07-02
 python src/draft.py --limit 3     # test on a few rows, print only
 python src/draft.py --all         # draft every overdue invoice -> data/review_queue.csv
 
-# Launch the dashboard (aging table + review & approve panel)
+# Phase 5: classify mock payer replies and update the tracker
+python src/parse_replies.py
+
+# Launch the dashboard (aging table, KPIs/chart, review & approve, replies, tracker)
 streamlit run app.py
 ```
 
 ## Status
 
-Day 1 done: mock data, ingestion + aging/risk scoring, Groq drafting prompt with tone-escalation tiers, and a Streamlit dashboard shell (aging table + review & approve panel, edit/approve/skip wired to `data/review_queue.csv`). Day 2 next: simulated send + tracker, metrics/charts panel, Phase 5 response parsing, replies tab, polish, video, writeup.
+Day 1 + Day 2 morning done: mock data, ingestion + aging/risk scoring, Groq drafting with tone-escalation tiers, a Streamlit dashboard (aging table, KPI/chart panel, review & approve panel wired to `data/review_queue.csv`, simulated send updating `data/tracker.csv`), and Phase 5 response parsing (mock payer replies classified by Groq — payment promised / dispute / extension requested / unclear / no response — shown in the replies panel and the full tracker table). End-to-end dry run passed. Next: Day 2 afternoon — polish, video, writeup under the DEFINE/TRAIN/DEPLOY/MONITOR structure.

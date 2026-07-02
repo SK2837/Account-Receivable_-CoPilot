@@ -1,0 +1,5 @@
+invoice_id,reply_text
+INV-1002,"Hi, thanks for the note - payment for this invoice is already queued and should go out on the 15th. No issue on our end, just a normal AP cycle delay."
+INV-1003,"We think this invoice includes two visits that were actually no-shows and shouldn't have been billed. Can someone from your billing team look into this before we process payment?"
+INV-1004,"Things are a little tight on our end this month - would it be possible to get until the end of the month to settle this in full?"
+INV-1017,"Thanks for reaching out, we're reviewing this internally with our finance team and will follow up soon."
