@@ -1,0 +1,413 @@
+<title>AR Collections Copilot — Dashboard Mockup</title>
+<style>
+  .viz-root {
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --gridline: #e1e0d9;
+    --border: rgba(11,11,11,0.10);
+    --good: #0ca30c;
+    --warning: #fab219;
+    --serious: #ec835a;
+    --critical: #d03b3b;
+    --delta-good: #006300;
+    --series-1: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      --surface-1: #1a1a19;
+      --page: #0d0d0d;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #898781;
+      --gridline: #2c2c2a;
+      --border: rgba(255,255,255,0.10);
+      --good: #0ca30c;
+      --warning: #fab219;
+      --serious: #ec835a;
+      --critical: #d03b3b;
+      --delta-good: #0ca30c;
+      --series-1: #3987e5;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  .viz-root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page);
+    color: var(--text-primary);
+    padding: 28px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  .app-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .app-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .app-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .mockup-tag {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--text-muted); border: 1px solid var(--border); border-radius: 6px;
+    padding: 4px 8px; white-space: nowrap;
+  }
+
+  /* Stat tiles */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi-tile {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .kpi-label { font-size: 12px; color: var(--text-secondary); }
+  .kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: proportional-nums; }
+  .kpi-delta { font-size: 12px; margin-top: 4px; }
+  .kpi-delta.good { color: var(--delta-good); }
+  .kpi-delta.bad { color: var(--critical); }
+
+  /* Layout */
+  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; margin-bottom: 16px;
+  }
+  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .card-caption { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
+  .btn.dl {
+    font-size: 11.5px; font-weight: 600; padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface-1); color: var(--text-secondary); white-space: nowrap; flex: none;
+  }
+  .mono-id { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 12px; }
+
+  /* Aging table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left; font-weight: 600; color: var(--text-muted); font-size: 11px;
+    text-transform: uppercase; letter-spacing: .03em; padding: 6px 8px;
+    border-bottom: 1px solid var(--gridline);
+  }
+  tbody td { padding: 8px; border-bottom: 1px solid var(--gridline); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  .amt { font-variant-numeric: tabular-nums; text-align: right; }
+  .cust { font-weight: 600; }
+  .cust-sub { font-size: 11px; color: var(--text-muted); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .badge.good { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+  .badge.good::before { background: var(--good); }
+  .badge.warning { color: #92660a; background: color-mix(in srgb, var(--warning) 22%, transparent); }
+  .badge.warning::before { background: var(--warning); }
+  .badge.serious { color: #a3492b; background: color-mix(in srgb, var(--serious) 20%, transparent); }
+  .badge.serious::before { background: var(--serious); }
+  .badge.critical { color: var(--critical); background: color-mix(in srgb, var(--critical) 14%, transparent); }
+  .badge.critical::before { background: var(--critical); }
+  @media (prefers-color-scheme: dark) {
+    .badge.good { color: #6fe36f; }
+    .badge.warning { color: #ffcf6b; }
+    .badge.serious { color: #ffab85; }
+    .badge.critical { color: #ff9a9a; }
+  }
+
+  /* Bar chart */
+  .bar-chart { display: flex; align-items: flex-end; gap: 18px; height: 150px; padding: 0 4px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; height: 100%; justify-content: flex-end; position: relative; }
+  .bar-value { font-size: 11px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .bar {
+    width: 100%; max-width: 56px; border-radius: 4px 4px 2px 2px; position: relative;
+    transition: filter .15s ease;
+  }
+  .bar:hover { filter: brightness(1.08); }
+  .bar-col:hover .bar-tooltip { opacity: 1; transform: translateY(-4px); }
+  .bar-tooltip {
+    position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 0);
+    background: var(--text-primary); color: var(--surface-1); font-size: 11px;
+    padding: 4px 7px; border-radius: 5px; white-space: nowrap; opacity: 0; pointer-events: none;
+    transition: opacity .15s ease, transform .15s ease; margin-bottom: 6px;
+  }
+  .bar-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Review card */
+  .review-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .review-cust { font-size: 15px; font-weight: 700; }
+  .review-amt { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .review-sub { font-size: 12px; color: var(--text-secondary); }
+  .draft-box {
+    border: 1px solid var(--gridline); border-radius: 8px; padding: 12px; font-size: 13px;
+    line-height: 1.55; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+    margin: 10px 0 12px 0; white-space: pre-wrap;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn {
+    font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--border);
+    cursor: default; background: var(--surface-1); color: var(--text-primary);
+  }
+  .btn.approve { background: var(--good); color: #fff; border-color: transparent; }
+  .btn.skip { color: var(--text-secondary); }
+
+  /* Replies */
+  .reply-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--gridline); gap: 10px; }
+  .reply-row:last-child { border-bottom: none; }
+  .reply-name { font-size: 13px; font-weight: 600; }
+  .reply-snip { font-size: 12px; color: var(--text-secondary); }
+
+  .footnote { font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 22px; }
+</style>
+
+<div class="viz-root">
+  <div class="wrap">
+
+    <div class="app-header">
+      <div>
+        <div class="app-title">AR Collections Copilot</div>
+        <div class="app-sub">Weekly sweep · 18 open invoices · last run 2 min ago</div>
+      </div>
+      <div class="mockup-tag">Static mockup — not the live app</div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="kpi-row">
+      <div class="kpi-tile">
+        <div class="kpi-label">Total outstanding</div>
+        <div class="kpi-value">$284,600</div>
+        <div class="kpi-delta bad">▲ $18,200 vs last week</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">DSO (days sales outstanding)</div>
+        <div class="kpi-value">47</div>
+        <div class="kpi-delta good">▼ 3 days vs last week</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Overdue invoices</div>
+        <div class="kpi-value">18</div>
+        <div class="kpi-delta bad">▲ 2 vs last week</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Top-5 at-risk $</div>
+        <div class="kpi-value">$161,400</div>
+        <div class="kpi-delta">57% of total outstanding</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Aging table</div>
+              <div class="card-caption">Priority sorted — days overdue × amount due</div>
+            </div>
+            <div class="btn dl">⬇ Export pending AR (.csv)</div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Customer</th><th>Bucket</th><th style="text-align:right">Amount due</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="cust">Ridgeview Health System</div><div class="cust-sub">contact: J. Alvarez, Finance</div></td>
+                <td><span class="badge critical">96 days</span></td>
+                <td class="amt">$42,000</td>
+                <td><span class="badge critical">Final notice</span></td>
+              </tr>
+              <tr>
+                <td><div class="cust">Harborview Medical Group</div><div class="cust-sub">contact: T. Ng, AP</div></td>
+                <td><span class="badge serious">71 days</span></td>
+                <td class="amt">$38,500</td>
+                <td><span class="badge serious">Firm reminder</span></td>
+              </tr>
+              <tr>
+                <td><div class="cust">Cedarbrook Regional</div><div class="cust-sub">contact: M. Osei, Finance</div></td>
+                <td><span class="badge serious">64 days</span></td>
+                <td class="amt">$29,900</td>
+                <td><span class="badge serious">Firm reminder</span></td>
+              </tr>
+              <tr>
+                <td><div class="cust">Lakeside Children's Network</div><div class="cust-sub">contact: R. Kapoor, AP</div></td>
+                <td><span class="badge warning">38 days</span></td>
+                <td class="amt">$26,300</td>
+                <td><span class="badge warning">Follow-up sent</span></td>
+              </tr>
+              <tr>
+                <td><div class="cust">Pinecrest Health Partners</div><div class="cust-sub">contact: D. Farrow, Finance</div></td>
+                <td><span class="badge good">14 days</span></td>
+                <td class="amt">$24,700</td>
+                <td><span class="badge good">Nudge sent</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Outstanding $ by aging bucket</div>
+          <div class="card-caption">Hover a bar for the exact total</div>
+          <div class="bar-chart">
+            <div class="bar-col">
+              <div class="bar-tooltip">0-30 days · $61,200</div>
+              <div class="bar-value">$61.2k</div>
+              <div class="bar" style="height:38%; background: var(--good);"></div>
+              <div class="bar-label">0-30</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-tooltip">31-60 days · $79,400</div>
+              <div class="bar-value">$79.4k</div>
+              <div class="bar" style="height:50%; background: var(--warning);"></div>
+              <div class="bar-label">31-60</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-tooltip">61-90 days · $91,900</div>
+              <div class="bar-value">$91.9k</div>
+              <div class="bar" style="height:58%; background: var(--serious);"></div>
+              <div class="bar-label">61-90</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-tooltip">90+ days · $52,100</div>
+              <div class="bar-value">$52.1k</div>
+              <div class="bar" style="height:100%; background: var(--critical);"></div>
+              <div class="bar-label">90+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <div class="card">
+          <div class="card-title">Review &amp; approve</div>
+          <div class="card-caption">Nothing sends without a pass here — High Standards, High Care</div>
+
+          <div class="review-meta">
+            <div>
+              <div class="review-cust">Ridgeview Health System</div>
+              <div class="review-sub">96 days overdue · <span class="badge critical" style="margin-left:2px">Final notice</span></div>
+            </div>
+            <div class="review-amt">$42,000</div>
+          </div>
+
+          <div class="draft-box">Hi Jordan — following up on invoice #A-1042 ($42,000), now 96 days past due. We value the Ridgeview partnership and want to resolve this quickly and directly with your team before escalating further. Could we get a payment date this week, or a call to work through anything blocking it?
+
+— Amigo Billing</div>
+
+          <div class="btn-row">
+            <div class="btn approve">Approve &amp; send</div>
+            <div class="btn">Edit</div>
+            <div class="btn skip">Skip</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Replies</div>
+          <div class="card-caption">Classified by Groq, folded back into the tracker</div>
+
+          <div class="reply-row">
+            <div>
+              <div class="reply-name">Harborview Medical Group</div>
+              <div class="reply-snip">"Payment is queued for the 15th."</div>
+            </div>
+            <span class="badge good">Payment promised</span>
+          </div>
+          <div class="reply-row">
+            <div>
+              <div class="reply-name">Cedarbrook Regional</div>
+              <div class="reply-snip">"We were billed for two no-shows in error."</div>
+            </div>
+            <span class="badge serious">Dispute</span>
+          </div>
+          <div class="reply-row">
+            <div>
+              <div class="reply-name">Lakeside Children's Network</div>
+              <div class="reply-snip">"Can we get until end of month?"</div>
+            </div>
+            <span class="badge warning">Extension requested</span>
+          </div>
+          <div class="reply-row">
+            <div>
+              <div class="reply-name">Pinecrest Health Partners</div>
+              <div class="reply-snip">No reply since the initial nudge.</div>
+            </div>
+            <span class="badge" style="color: var(--text-muted); background: color-mix(in srgb, var(--text-muted) 16%, transparent);">No response</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Tracker — system of record</div>
+          <div class="card-caption">The CSV every cycle reads before deciding what to do next. Every send, reply, and status change lands here.</div>
+        </div>
+        <div class="btn dl">⬇ Download tracker.csv</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Invoice</th><th>Customer</th><th style="text-align:right">Amount</th><th>Bucket</th><th>Status</th><th>Last action</th><th>Last contact</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono-id">A-1042</td>
+            <td class="cust">Ridgeview Health System</td>
+            <td class="amt">$42,000</td>
+            <td><span class="badge critical">96 days</span></td>
+            <td><span class="badge critical">Final notice</span></td>
+            <td>Draft pending review</td>
+            <td>Jun 24</td>
+          </tr>
+          <tr>
+            <td class="mono-id">A-1038</td>
+            <td class="cust">Harborview Medical Group</td>
+            <td class="amt">$38,500</td>
+            <td><span class="badge serious">71 days</span></td>
+            <td><span class="badge good">Payment promised</span></td>
+            <td>Reply parsed &amp; logged</td>
+            <td>Jul 1</td>
+          </tr>
+          <tr>
+            <td class="mono-id">A-1035</td>
+            <td class="cust">Cedarbrook Regional</td>
+            <td class="amt">$29,900</td>
+            <td><span class="badge serious">64 days</span></td>
+            <td><span class="badge serious">Dispute — routed to human</span></td>
+            <td>Reply parsed &amp; logged</td>
+            <td>Jun 30</td>
+          </tr>
+          <tr>
+            <td class="mono-id">A-1029</td>
+            <td class="cust">Lakeside Children's Network</td>
+            <td class="amt">$26,300</td>
+            <td><span class="badge warning">38 days</span></td>
+            <td><span class="badge warning">Extension granted</span></td>
+            <td>Reply parsed &amp; logged</td>
+            <td>Jun 29</td>
+          </tr>
+          <tr>
+            <td class="mono-id">A-1017</td>
+            <td class="cust">Pinecrest Health Partners</td>
+            <td class="amt">$24,700</td>
+            <td><span class="badge good">14 days</span></td>
+            <td><span class="badge good">Nudge sent</span></td>
+            <td>Email logged (simulated send)</td>
+            <td>Jun 27</td>
+          </tr>
+          <tr>
+            <td class="mono-id">A-0994</td>
+            <td class="cust">Brightpath Family Clinics</td>
+            <td class="amt">$11,200</td>
+            <td><span class="badge" style="color: var(--text-muted); background: color-mix(in srgb, var(--text-muted) 16%, transparent);">Closed</span></td>
+            <td><span class="badge" style="color: var(--text-muted); background: color-mix(in srgb, var(--text-muted) 16%, transparent);">Paid in full</span></td>
+            <td>Marked paid</td>
+            <td>Jun 18</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footnote">Mockup only — visual target for the Streamlit app described in plan.md &amp; amigo_alignment.md. Sample data, not real customers.</div>
+  </div>
+</div>

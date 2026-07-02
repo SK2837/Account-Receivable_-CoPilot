@@ -1,0 +1,19 @@
+invoice_id,customer_name,contact_name,contact_email,amount_due,invoice_date,due_date,prior_contacts
+INV-1001,Ridgeview Health System,J. Alvarez,j.alvarez@ridgeviewhealth.org,42000,2026-02-27,2026-03-29,2
+INV-1002,Harborview Medical Group,T. Ng,t.ng@harborviewmed.org,38500,2026-03-12,2026-04-11,2
+INV-1003,Cedarbrook Regional,M. Osei,m.osei@cedarbrookregional.org,29900,2026-03-20,2026-04-19,1
+INV-1004,Lakeside Children's Network,R. Kapoor,r.kapoor@lakesidechildrens.org,26300,2026-04-25,2026-05-25,1
+INV-1005,Pinecrest Health Partners,D. Farrow,d.farrow@pinecresthealth.org,24700,2026-05-19,2026-06-18,0
+INV-1006,Northgate Community Hospital,S. Whitfield,s.whitfield@northgatecommunity.org,33800,2026-03-05,2026-04-04,2
+INV-1007,Brightpath Family Clinics,A. Delgado,a.delgado@brightpathclinics.org,11200,2026-05-28,2026-06-27,0
+INV-1008,Summit Valley Health,K. Muro,k.muro@summitvalleyhealth.org,19750,2026-04-02,2026-05-02,1
+INV-1009,Willowbrook Medical Center,E. Santos,e.santos@willowbrookmed.org,15600,2026-05-05,2026-06-04,1
+INV-1010,Fairhaven Regional Clinics,P. Okafor,p.okafor@fairhavenclinics.org,27400,2026-03-15,2026-04-14,2
+INV-1011,Meridian Behavioral Health,L. Chen,l.chen@meridianbh.org,9800,2026-05-12,2026-06-11,0
+INV-1012,Stonebridge Health Alliance,G. Petrov,g.petrov@stonebridgeha.org,21500,2026-04-18,2026-05-18,1
+INV-1013,Oakmont Family Practice,N. Reyes,n.reyes@oakmontfp.org,8300,2026-05-25,2026-06-24,0
+INV-1014,Crescent Bay Medical,V. Hollis,v.hollis@crescentbaymed.org,31200,2026-02-18,2026-03-20,3
+INV-1015,Ashford Pediatric Group,B. Amaro,b.amaro@ashfordpediatric.org,13900,2026-04-10,2026-05-10,1
+INV-1016,Riverside Behavioral Care,C. Odom,c.odom@riversidebehavioral.org,17600,2026-05-01,2026-05-31,1
+INV-1017,Highland Park Clinics,F. Novak,f.novak@highlandparkclinics.org,22900,2026-03-27,2026-04-26,2
+INV-1018,Bayview Senior Health,H. Okoye,h.okoye@bayviewsenior.org,16400,2026-05-15,2026-06-14,0
